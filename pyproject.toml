@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundrag"
+version = "1.0.0"
+description = "Grounded, cited question answering over Postgres + pgvector with hybrid BM25/dense retrieval, reranking and an evaluation harness"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.32.1",
+    "psycopg[binary,pool]==3.2.3",
+    "pgvector==0.3.6",
+    "httpx==0.28.1",
+    "pydantic-settings==2.6.1",
+    "snowballstemmer==2.2.0",
+    "numpy>=1.26,<2.2",
+]
+
+[project.optional-dependencies]
+models = ["torch>=2.2", "sentence-transformers==3.3.1", "transformers==4.46.3"]
+dev = ["pytest==8.3.4", "ruff==0.8.4"]
+
+[project.scripts]
+groundrag = "groundrag.cli:main"
+
+[tool.setuptools]
+packages = ["groundrag", "groundrag.eval"]
+
+[tool.setuptools.package-data]
+groundrag = ["schema.sql"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["db: needs a Postgres + pgvector database (RAG_DATABASE_URL)"]

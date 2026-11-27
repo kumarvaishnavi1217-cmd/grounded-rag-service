@@ -1,0 +1,9 @@
+embedded 72851/72851 chunks
+{
+  "documents": 57638,
+  "chunks": 72851,
+  "postings": 4745756,
+  "seconds_chunk": 0.4,
+  "seconds_embed": 33.9,
+  "seconds_load": 115.3
+}
