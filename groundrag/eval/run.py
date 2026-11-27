@@ -30,9 +30,10 @@ def _env(settings: Settings) -> dict:
 
 def retrieval_configs(tuning: Path | None) -> list[tuple[str, str, dict]]:
     """(name, mode, settings overrides). Tuned weights are read from the dev-split tuning file."""
+    untuned = {"bm25_weight": 1.0, "dense_weight": 1.0, "rerank_weight": 1.0}
     cfgs = [("BM25", "bm25", {}), ("Dense (bge-small)", "dense", {}),
-            ("Hybrid RRF, equal weights", "hybrid", {}),
-            ("Hybrid RRF + cross-encoder", "hybrid_rerank", {})]
+            ("Hybrid RRF, equal weights", "hybrid", untuned),
+            ("Hybrid RRF + cross-encoder", "hybrid_rerank", untuned)]
     if tuning and tuning.exists():
         b = json.loads(tuning.read_text())["best"]
         cfgs += [("Hybrid RRF, dev-tuned weight", "hybrid", {"bm25_weight": b["bm25_weight"]}),

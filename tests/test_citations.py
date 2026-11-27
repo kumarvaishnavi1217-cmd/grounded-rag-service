@@ -32,7 +32,7 @@ def test_abstention_detected():
 
 def test_prompt_numbers_sources():
     msgs = build_prompt("q?", ["alpha", "beta"])
-    assert "[1] alpha" in msgs[1]["content"] and "[2] beta" in msgs[1]["content"]
+    assert "[1] alpha" in msgs[-1]["content"] and "[2] beta" in msgs[-1]["content"]
 
 
 def test_perfect_citations():
@@ -68,3 +68,16 @@ def test_llm_client_parses_openai_response():
     client = LLMClient(Settings(llm_base_url="http://llm/v1"), httpx.Client(transport=httpx.MockTransport(handler)))
     g = client.answer("What do bonds pay?", P)
     assert not g.abstained and g.statements[0].citations == [2] and g.usage["completion_tokens"] == 7
+
+
+def test_parse_leading_markers_belong_to_their_sentence():
+    ans = "[1] Losses can be carried forward. [2] An LLC should keep a separate account."
+    sts = parse_citations(ans, 3)
+    assert [(s.text, s.citations) for s in sts] == [
+        ("Losses can be carried forward.", [1]),
+        ("An LLC should keep a separate account.", [2]),
+    ]
+
+
+def test_parse_marker_only_answer_has_no_statements():
+    assert parse_citations("[1] [3] [4]", 5) == []

@@ -13,7 +13,7 @@ All numbers in the README come from the commands below, run on the hardware stat
 | SHA-256 `corpus.jsonl` | `a5e31bffdcbab9dbe0ff849faa170a6e71b60587ff3a99a4272584183e64d729` |
 | SHA-256 `qrels/test.tsv` | `6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44` |
 
-Nothing is tuned on the test split. All retrieval hyper-parameters are standard defaults: BM25 k1 = 0.9 and b = 0.4 (Anserini), RRF k = 60 (Cormack et al., 2009), and rerank depth 30.
+Nothing is tuned on the test split. The fixed hyper-parameters are standard defaults: BM25 k1 = 0.9 and b = 0.4 (Anserini), RRF k = 60 (Cormack et al., 2009), and rerank depth 30. Two weights are selected on the **500-question dev split** (`qrels/dev.tsv`, which has no overlap with the test questions) by grid search: the BM25 weight in the fusion, from {0, 0.1, 0.25, 0.5, 0.75, 1}, and the reranker blend, from {0, 0.25, 0.5, 0.75, 1}. The best dev nDCG@10 (0.425) came from w_bm25 = 0.1 and blend = 0.5 (`results/tuning.json`). The test split was then scored once, alongside the untuned baselines.
 
 ## 1. Retrieval: `groundrag eval-retrieval data/raw/fiqa`
 
@@ -38,7 +38,8 @@ Documents are split into overlapping 200-word windows (stride 160). A chunk rank
 The harness takes a fixed random sample of 100 test questions (seed 0). For each one:
 1. It retrieves the top 5 chunks with `hybrid_rerank`.
 2. A local LLM (Qwen2.5-3B-Instruct, Q4_K_M GGUF, served by `llama-server`, temperature 0) is told to answer **only** from the numbered sources, to cite `[n]` after every sentence, and to abstain with a fixed sentence if the sources don't contain the answer.
-3. The answer is split into statements. Each statement gets its citations, and markers pointing outside 1..5 are dropped.
+3. The prompt is a system prompt plus one worked example (not from FiQA). It was iterated on 30 *dev* questions only: v1 to v2 raised dev citation recall from 17.5% to 24.2%. The earlier v1 test run is kept in `results/answers_prompt_v1.json`.
+4. The answer is split into statements. Each statement gets its citations, and markers pointing outside 1..5 are dropped.
 
 **Citation recall and precision** follow ALCE (Gao et al., *Enabling LLMs to Generate Text with Citations*, EMNLP 2023), with the NLI model `cross-encoder/nli-deberta-v3-base` as the judge:
 - *Citation recall*: the share of statements entailed by the concatenation of their cited passages. A statement with no citation counts as unsupported.
@@ -51,4 +52,4 @@ As a stricter, label-based check, *labelled citation precision* is the share of 
 
 ## 3. Latency: `groundrag bench-http data/raw/fiqa`
 
-The API runs under `uvicorn` against the local Postgres. One sequential client sends `POST /search` (top 10, `hybrid_rerank`) for all 648 test questions after 10 warm-up requests. The latency is measured client-side and includes HTTP, query embedding, both first-stage searches, fusion, chunk fetch and reranking. The hardware is reported with the results: an Apple M1 laptop with 8 GB of RAM with the models on the M1 GPU (MPS). Generation latency is reported separately because it depends on the LLM backend.
+The API runs under `uvicorn` against the local Postgres. One sequential client sends `POST /search` (top 10) for all 648 test questions after 10 warm-up requests, in both `hybrid` and `hybrid_rerank` modes. The latency is measured client-side and includes HTTP, query embedding, both first-stage searches, fusion, chunk fetch and reranking. The hardware is reported with the results: an Apple M1 laptop with 8 GB of RAM with the retrieval models on the CPU (the LLM runs on the M1 GPU through llama.cpp Metal). Generation latency is reported separately because it depends on the LLM backend.

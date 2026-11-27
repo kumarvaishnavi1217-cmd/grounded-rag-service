@@ -30,7 +30,8 @@ def main(argv: list[str] | None = None) -> None:
     b = sub.add_parser("bench-http")
     b.add_argument("data_dir", type=Path)
     b.add_argument("--url", default="http://127.0.0.1:8000")
-    b.add_argument("--out", type=Path, default=Path("results/latency.json"))
+    b.add_argument("--mode", default="hybrid_rerank", choices=["bm25", "dense", "hybrid", "hybrid_rerank"])
+    b.add_argument("--out", type=Path, default=None)
     s = sub.add_parser("serve")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> None:
         eval_answers(args.data_dir, settings, args.n, out=args.out)
     elif args.cmd == "bench-http":
         from .eval.run import bench_http
-        bench_http(args.url, args.data_dir, out=args.out)
+        bench_http(args.url, args.data_dir, mode=args.mode, out=args.out or Path(f"results/latency_{args.mode}.json"))
     elif args.cmd == "serve":
         import uvicorn
         uvicorn.run("groundrag.api:app_factory", factory=True, host=args.host, port=args.port)

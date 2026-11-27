@@ -1,0 +1,14 @@
+{
+  "endpoint": "POST /search",
+  "mode": "hybrid",
+  "top_k": 10,
+  "warmup": 10,
+  "latency": {
+    "n": 648,
+    "p50_ms": 40.5,
+    "p95_ms": 79.3,
+    "p99_ms": 120.9,
+    "mean_ms": 44.0
+  },
+  "machine": "arm64"
+}

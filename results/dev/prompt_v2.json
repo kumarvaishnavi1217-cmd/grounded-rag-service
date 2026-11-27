@@ -1,0 +1,2084 @@
+{
+  "summary": {
+    "dataset": "fiqa",
+    "split": "dev",
+    "n_questions": 30,
+    "sample_seed": 0,
+    "llm_model": "qwen2.5-3b-instruct",
+    "nli_model": "cross-encoder/nli-deberta-v3-base",
+    "context_k": 5,
+    "answered": 30,
+    "abstained": 0,
+    "citation_recall": [
+      0.24166666666666667,
+      0.14106944444444444,
+      0.35447222222222213
+    ],
+    "citation_precision": [
+      0.2711111111111111,
+      0.15441666666666667,
+      0.40783333333333305
+    ],
+    "labelled_citation_precision": [
+      0.3155555555555555,
+      0.1822222222222222,
+      0.4601111111111105
+    ],
+    "statements_per_answer": 3.3333333333333335,
+    "answers_with_any_citation": 1.0,
+    "context_hit_rate@k": 0.5,
+    "generation_latency": {
+      "n": 30,
+      "p50_ms": 12474.1,
+      "p95_ms": 16880.0,
+      "p99_ms": 17711.7,
+      "mean_ms": 12239.1
+    },
+    "end_to_end_latency": {
+      "n": 30,
+      "p50_ms": 15008.0,
+      "p95_ms": 21580.5,
+      "p99_ms": 22703.5,
+      "mean_ms": 15194.3
+    },
+    "config": {
+      "machine": "arm64",
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "embed_model": "BAAI/bge-small-en-v1.5",
+      "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "rerank_depth": 30,
+      "first_stage_k": 100,
+      "rrf_k": 60,
+      "chunk_words": 200,
+      "chunk_stride": 160,
+      "bm25_k1": 0.9,
+      "bm25_b": 0.4
+    }
+  },
+  "records": [
+    {
+      "qid": "7913",
+      "question": "How does Value Averaging work in practice?",
+      "answer": "Value Averaging involves maintaining a constant ratio of different investment types in your portfolio, investing a fixed amount monthly, and adjusting the allocation based on the performance of each type. For example, if you have a portfolio with 25% cash, 25% REIT, 25% US Stock, and 25% Foreign stock, and you deposit $1000 monthly, if the stock portion goes up, you might invest more in cash and REIT to maintain the 25% ratio. Conversely, if the stock goes down, you might invest more in stock to balance the portfolio. This method aims to smooth out the impact of market fluctuations over time [3].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Value Averaging involves maintaining a constant ratio of different investment types in your portfolio, investing a fixed amount monthly, and adjusting the allocation based on the performance of each type.",
+          "citations": []
+        },
+        {
+          "text": "For example, if you have a portfolio with 25% cash, 25% REIT, 25% US Stock, and 25% Foreign stock, and you deposit $1000 monthly, if the stock portion goes up, you might invest more in cash and REIT to maintain the 25% ratio.",
+          "citations": []
+        },
+        {
+          "text": "Conversely, if the stock goes down, you might invest more in stock to balance the portfolio.",
+          "citations": []
+        },
+        {
+          "text": "This method aims to smooth out the impact of market fluctuations over time.",
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "98704",
+          "chunk_id": 12149,
+          "relevant": false
+        },
+        {
+          "doc_id": "85276",
+          "chunk_id": 10486,
+          "relevant": false
+        },
+        {
+          "doc_id": "195631",
+          "chunk_id": 23879,
+          "relevant": true
+        },
+        {
+          "doc_id": "237052",
+          "chunk_id": 28896,
+          "relevant": false
+        },
+        {
+          "doc_id": "482797",
+          "chunk_id": 58825,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 5759.48,
+      "generation_ms": 16041.0,
+      "usage": {
+        "completion_tokens": 143,
+        "prompt_tokens": 1502,
+        "total_tokens": 1645,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 1.0
+    },
+    {
+      "qid": "8841",
+      "question": "Which close price (adjusted close or close price) shall be used when calculating a stock's daily percent change?",
+      "answer": "When calculating a stock's daily percent change, you should use the adjusted close price. This is because the adjusted close price accounts for stock splits and dividends, providing a more accurate reflection of the stock's true value and performance over time [1][2][3].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "When calculating a stock's daily percent change, you should use the adjusted close price.",
+          "citations": []
+        },
+        {
+          "text": "This is because the adjusted close price accounts for stock splits and dividends, providing a more accurate reflection of the stock's true value and performance over time.",
+          "citations": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "179649",
+          "chunk_id": 21981,
+          "relevant": false
+        },
+        {
+          "doc_id": "90570",
+          "chunk_id": 11121,
+          "relevant": true
+        },
+        {
+          "doc_id": "394151",
+          "chunk_id": 47996,
+          "relevant": false
+        },
+        {
+          "doc_id": "412657",
+          "chunk_id": 50183,
+          "relevant": false
+        },
+        {
+          "doc_id": "52221",
+          "chunk_id": 6317,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2912.23,
+      "generation_ms": 6109.7,
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 888,
+        "total_tokens": 942,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.3333333333333333
+    },
+    {
+      "qid": "3220",
+      "question": "Debt collector has wrong person and is contacting my employer",
+      "answer": "Debt collectors are generally not allowed to contact your employer or other third-parties about the debt [1]. If they do, it's likely a scam or an amateur agency trying to intimidate you [3]. Contact the police and a lawyer to report the attempted theft and illegal activities [1][4]. Inform the debt collector that you are not the person they are looking for and provide your correct information to avoid further harassment [5].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Debt collectors are generally not allowed to contact your employer or other third-parties about the debt.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "If they do, it's likely a scam or an amateur agency trying to intimidate you.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "Contact the police and a lawyer to report the attempted theft and illegal activities.",
+          "citations": [
+            1,
+            4
+          ]
+        },
+        {
+          "text": "Inform the debt collector that you are not the person they are looking for and provide your correct information to avoid further harassment.",
+          "citations": [
+            5
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "84380",
+          "chunk_id": 10373,
+          "relevant": true
+        },
+        {
+          "doc_id": "144922",
+          "chunk_id": 17859,
+          "relevant": true
+        },
+        {
+          "doc_id": "400447",
+          "chunk_id": 48729,
+          "relevant": true
+        },
+        {
+          "doc_id": "201758",
+          "chunk_id": 24572,
+          "relevant": true
+        },
+        {
+          "doc_id": "330507",
+          "chunk_id": 40497,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2695.24,
+      "generation_ms": 11624.9,
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 1465,
+        "total_tokens": 1553,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.8
+    },
+    {
+      "qid": "806",
+      "question": "Trying to understand Return on Capital (Joel Greenblatt's Magic Formula version)",
+      "answer": "Joel Greenblatt's Magic Formula calculates Return on Capital by considering the ratio of capital invested to income per period, assuming a fixed rate of return [2]. This approach can be misleading if current liabilities exceed current assets, as it doesn't account for the potential financial strain on the company [1]. The formula (Capital Invested) * (Rate of Return) = (Income per Period) can be used to determine the required capital investment for a desired income level, but it doesn't consider the complexities of current liabilities and the need to meet short-term financial obligations [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Joel Greenblatt's Magic Formula calculates Return on Capital by considering the ratio of capital invested to income per period, assuming a fixed rate of return.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "This approach can be misleading if current liabilities exceed current assets, as it doesn't account for the potential financial strain on the company.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "The formula (Capital Invested) * (Rate of Return) = (Income per Period) can be used to determine the required capital investment for a desired income level, but it doesn't consider the complexities of current liabilities and the need to meet short-term financial obligations.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "559363",
+          "chunk_id": 67973,
+          "relevant": true
+        },
+        {
+          "doc_id": "472011",
+          "chunk_id": 57376,
+          "relevant": false
+        },
+        {
+          "doc_id": "563169",
+          "chunk_id": 68401,
+          "relevant": false
+        },
+        {
+          "doc_id": "61109",
+          "chunk_id": 7445,
+          "relevant": false
+        },
+        {
+          "doc_id": "372381",
+          "chunk_id": 45376,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2852.86,
+      "generation_ms": 15695.5,
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 1879,
+        "total_tokens": 1997,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.6666666666666666
+    },
+    {
+      "qid": "7266",
+      "question": "About eToro investments",
+      "answer": "For eToro, investing in exchange-traded funds (ETFs) that track major indexes is recommended, as it helps to minimize fees and risk [1]. Additionally, eToro offers the ability to trade stocks through a social trading network, allowing you to learn from and copy the strategies of other traders [2]. CFDs, which are contracts for difference, are another option but come with potential risks and costs, such as the possibility of misquoted prices and ongoing fees that can eat into returns [3][4]. For long-term investments, it's better to avoid CFDs and consider mutual funds or ETFs instead, as they offer better diversification and lower ongoing costs [1][5].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "For eToro, investing in exchange-traded funds (ETFs) that track major indexes is recommended, as it helps to minimize fees and risk.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Additionally, eToro offers the ability to trade stocks through a social trading network, allowing you to learn from and copy the strategies of other traders.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "CFDs, which are contracts for difference, are another option but come with potential risks and costs, such as the possibility of misquoted prices and ongoing fees that can eat into returns.",
+          "citations": [
+            3,
+            4
+          ]
+        },
+        {
+          "text": "For long-term investments, it's better to avoid CFDs and consider mutual funds or ETFs instead, as they offer better diversification and lower ongoing costs.",
+          "citations": [
+            1,
+            5
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "439545",
+          "chunk_id": 53412,
+          "relevant": true
+        },
+        {
+          "doc_id": "127743",
+          "chunk_id": 15791,
+          "relevant": false
+        },
+        {
+          "doc_id": "127743",
+          "chunk_id": 15789,
+          "relevant": false
+        },
+        {
+          "doc_id": "127743",
+          "chunk_id": 15790,
+          "relevant": false
+        },
+        {
+          "doc_id": "275943",
+          "chunk_id": 33689,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2564.65,
+      "generation_ms": 14807.8,
+      "usage": {
+        "completion_tokens": 145,
+        "prompt_tokens": 1449,
+        "total_tokens": 1594,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.25,
+      "citation_precision": 0.16666666666666666,
+      "labelled_citation_precision": 0.3333333333333333
+    },
+    {
+      "qid": "10727",
+      "question": "I am turning 18 and I am a Student, I need strategies on building great credit soon. Where should I start?",
+      "answer": "To start building great credit, you should begin by getting a low-interest, low-limit credit card specifically designed for students, such as the VISA Student Card offered by banks. This card has a very low initial credit limit ($200 for freshmen, increasing each year until $500 during senior year) and converts to a regular VISA account after graduation based on your post-graduation income and established credit history [3]. It's important to use this card sparingly, charging only one or two purchases totaling no more than $25-$50 each month, and pay off the balance every month to avoid interest charges [3]. Additionally, having your employer direct deposit your paychecks into the same bank account can help you pay the bill instantly [3]. Building good credit habits now can save you a lot of money in the future, such as when buying a house, as it can result in a cheaper interest rate [3].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "To start building great credit, you should begin by getting a low-interest, low-limit credit card specifically designed for students, such as the VISA Student Card offered by banks.",
+          "citations": []
+        },
+        {
+          "text": "This card has a very low initial credit limit ($200 for freshmen, increasing each year until $500 during senior year) and converts to a regular VISA account after graduation based on your post-graduation income and established credit history.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "It's important to use this card sparingly, charging only one or two purchases totaling no more than $25-$50 each month, and pay off the balance every month to avoid interest charges.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "Additionally, having your employer direct deposit your paychecks into the same bank account can help you pay the bill instantly.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "Building good credit habits now can save you a lot of money in the future, such as when buying a house, as it can result in a cheaper interest rate.",
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "85977",
+          "chunk_id": 10567,
+          "relevant": false
+        },
+        {
+          "doc_id": "421366",
+          "chunk_id": 51197,
+          "relevant": false
+        },
+        {
+          "doc_id": "108001",
+          "chunk_id": 13285,
+          "relevant": false
+        },
+        {
+          "doc_id": "179640",
+          "chunk_id": 21980,
+          "relevant": false
+        },
+        {
+          "doc_id": "108001",
+          "chunk_id": 13284,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2369.69,
+      "generation_ms": 17234.0,
+      "usage": {
+        "completion_tokens": 192,
+        "prompt_tokens": 1512,
+        "total_tokens": 1704,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.4,
+      "citation_precision": 0.5,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "469",
+      "question": "What is the difference between a bond and a debenture?",
+      "answer": "Debentures are not secured by physical assets or collateral, unlike bonds which are secured over assets [1]. Debentures and bonds can be considered interchangeable terms in some countries, as defined by Investopedia [1]. The key difference lies in the security: bonds are secured by assets, whereas debentures are not [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Debentures are not secured by physical assets or collateral, unlike bonds which are secured over assets.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Debentures and bonds can be considered interchangeable terms in some countries, as defined by Investopedia.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "The key difference lies in the security: bonds are secured by assets, whereas debentures are not.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "250939",
+          "chunk_id": 30553,
+          "relevant": true
+        },
+        {
+          "doc_id": "537053",
+          "chunk_id": 65319,
+          "relevant": false
+        },
+        {
+          "doc_id": "280696",
+          "chunk_id": 34344,
+          "relevant": false
+        },
+        {
+          "doc_id": "438449",
+          "chunk_id": 53285,
+          "relevant": false
+        },
+        {
+          "doc_id": "451301",
+          "chunk_id": 54877,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 1955.76,
+      "generation_ms": 10485.2,
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 1347,
+        "total_tokens": 1417,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.3333333333333333,
+      "citation_precision": 0.3333333333333333,
+      "labelled_citation_precision": 1.0
+    },
+    {
+      "qid": "17",
+      "question": "Income tax exemptions for small business?",
+      "answer": "For small business owners, dividends can be used to smooth income over time, potentially resulting in a lower lifetime average tax rate [1]. Additionally, if a business owner can sell their shares, they can benefit from a lifetime capital gains exemption of up to $800,000 on qualifying shares, which is designed to incentivize Canadian entrepreneurs to develop valuable businesses [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "For small business owners, dividends can be used to smooth income over time, potentially resulting in a lower lifetime average tax rate.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Additionally, if a business owner can sell their shares, they can benefit from a lifetime capital gains exemption of up to $800,000 on qualifying shares, which is designed to incentivize Canadian entrepreneurs to develop valuable businesses.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "141458",
+          "chunk_id": 17476,
+          "relevant": false
+        },
+        {
+          "doc_id": "141458",
+          "chunk_id": 17475,
+          "relevant": false
+        },
+        {
+          "doc_id": "388713",
+          "chunk_id": 47317,
+          "relevant": false
+        },
+        {
+          "doc_id": "276295",
+          "chunk_id": 33734,
+          "relevant": false
+        },
+        {
+          "doc_id": "156554",
+          "chunk_id": 19271,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2808.15,
+      "generation_ms": 11782.5,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 1540,
+        "total_tokens": 1618,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 1.0,
+      "citation_precision": 1.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "7202",
+      "question": "How to manage currency risk in international investing",
+      "answer": "To manage currency risk in international investing, calculate your currency exposure by comparing the returns of your portfolio with the change in the exchange rate between your currency and the foreign currency [1]. Determine the correlation between your portfolio and the FX rate to assess your risk exposure [1]. Hedge your currency risk by using Currency ETFs that track the USD/EUR exchange rate, but be aware of the fees associated with these ETFs [1]. Diversify your portfolio to mitigate risk, investing in local cash, bonds, and property, and adding a portion of foreign investments to balance the risk [2][3]. Consider your investment goals and the strength of your local currency to decide on a suitable mix of domestic and international investments [4][5].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "To manage currency risk in international investing, calculate your currency exposure by comparing the returns of your portfolio with the change in the exchange rate between your currency and the foreign currency.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Determine the correlation between your portfolio and the FX rate to assess your risk exposure.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Hedge your currency risk by using Currency ETFs that track the USD/EUR exchange rate, but be aware of the fees associated with these ETFs.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Diversify your portfolio to mitigate risk, investing in local cash, bonds, and property, and adding a portion of foreign investments to balance the risk.",
+          "citations": [
+            2,
+            3
+          ]
+        },
+        {
+          "text": "Consider your investment goals and the strength of your local currency to decide on a suitable mix of domestic and international investments.",
+          "citations": [
+            4,
+            5
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "66119",
+          "chunk_id": 8082,
+          "relevant": false
+        },
+        {
+          "doc_id": "557550",
+          "chunk_id": 67765,
+          "relevant": false
+        },
+        {
+          "doc_id": "197241",
+          "chunk_id": 24058,
+          "relevant": false
+        },
+        {
+          "doc_id": "575046",
+          "chunk_id": 69787,
+          "relevant": false
+        },
+        {
+          "doc_id": "464502",
+          "chunk_id": 56497,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 1855.16,
+      "generation_ms": 15007.1,
+      "usage": {
+        "completion_tokens": 149,
+        "prompt_tokens": 1514,
+        "total_tokens": 1663,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "2744",
+      "question": "How to do thorough research into a company to better understand whether to buy stock?",
+      "answer": "To thoroughly research a company, you should first understand what the company does and its financial health by examining their past and current financial statements [3]. Additionally, reading news stories and identifying patterns can provide insights into the company's prospects [2]. Understanding the financial metrics like price to earnings, price to revenue, and price to book is also crucial for making informed decisions [3].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "To thoroughly research a company, you should first understand what the company does and its financial health by examining their past and current financial statements.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "Additionally, reading news stories and identifying patterns can provide insights into the company's prospects.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "Understanding the financial metrics like price to earnings, price to revenue, and price to book is also crucial for making informed decisions.",
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "110733",
+          "chunk_id": 13636,
+          "relevant": false
+        },
+        {
+          "doc_id": "448872",
+          "chunk_id": 54575,
+          "relevant": false
+        },
+        {
+          "doc_id": "444261",
+          "chunk_id": 53960,
+          "relevant": false
+        },
+        {
+          "doc_id": "313570",
+          "chunk_id": 38385,
+          "relevant": false
+        },
+        {
+          "doc_id": "217035",
+          "chunk_id": 26443,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2147.46,
+      "generation_ms": 8669.0,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 1106,
+        "total_tokens": 1182,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "505",
+      "question": "static data for mutual funds/hedge funds",
+      "answer": "Static data for mutual funds and hedge funds includes assets, depositories, accounts, settlement instructions, and a wide range of supporting data [1]. Mutual funds are generally accessible to anyone, while hedge funds have limited access and are subject to fewer regulations [2].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Static data for mutual funds and hedge funds includes assets, depositories, accounts, settlement instructions, and a wide range of supporting data.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Mutual funds are generally accessible to anyone, while hedge funds have limited access and are subject to fewer regulations.",
+          "citations": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "154014",
+          "chunk_id": 19003,
+          "relevant": true
+        },
+        {
+          "doc_id": "271997",
+          "chunk_id": 33151,
+          "relevant": false
+        },
+        {
+          "doc_id": "346345",
+          "chunk_id": 42268,
+          "relevant": false
+        },
+        {
+          "doc_id": "281763",
+          "chunk_id": 34483,
+          "relevant": false
+        },
+        {
+          "doc_id": "93882",
+          "chunk_id": 11572,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 1414.06,
+      "generation_ms": 7742.0,
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 1039,
+        "total_tokens": 1092,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.5,
+      "citation_precision": 0.5,
+      "labelled_citation_precision": 0.5
+    },
+    {
+      "qid": "6547",
+      "question": "Can I move my 401k to another country without paying tax penalty?",
+      "answer": "You cannot move your 401(k) to another country without taking a distribution, as the US government does not allow such transfers without taking a cut [1]. If you need to take a distribution to avoid penalties, you may deposit the money into another retirement vehicle in your country, but you will still owe taxes on the 401(k) income as per US laws [2]. However, the process and specific rules can vary by country, and you should contact your local US embassy for guidance on tax implications for expats [3].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "You cannot move your 401(k) to another country without taking a distribution, as the US government does not allow such transfers without taking a cut.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "If you need to take a distribution to avoid penalties, you may deposit the money into another retirement vehicle in your country, but you will still owe taxes on the 401(k) income as per US laws.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "However, the process and specific rules can vary by country, and you should contact your local US embassy for guidance on tax implications for expats.",
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "599790",
+          "chunk_id": 72832,
+          "relevant": true
+        },
+        {
+          "doc_id": "457455",
+          "chunk_id": 55609,
+          "relevant": false
+        },
+        {
+          "doc_id": "61153",
+          "chunk_id": 7451,
+          "relevant": false
+        },
+        {
+          "doc_id": "304986",
+          "chunk_id": 37348,
+          "relevant": false
+        },
+        {
+          "doc_id": "417388",
+          "chunk_id": 50727,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2361.07,
+      "generation_ms": 13033.7,
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 1298,
+        "total_tokens": 1410,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.3333333333333333,
+      "citation_precision": 0.3333333333333333,
+      "labelled_citation_precision": 0.3333333333333333
+    },
+    {
+      "qid": "2940",
+      "question": "Why do UK banks require monthly \u201cpay in\u201d into current account?",
+      "answer": "UK banks often require a monthly \u201cpay in\u201d into current accounts to cover the cost of the account, which typically includes a monthly fee [1]. This is a way for banks to generate revenue from the account holders, as the fees are not covered by the interest earned on the account [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "UK banks often require a monthly \u201cpay in\u201d into current accounts to cover the cost of the account, which typically includes a monthly fee.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "This is a way for banks to generate revenue from the account holders, as the fees are not covered by the interest earned on the account.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "356125",
+          "chunk_id": 43466,
+          "relevant": false
+        },
+        {
+          "doc_id": "310103",
+          "chunk_id": 37988,
+          "relevant": false
+        },
+        {
+          "doc_id": "377357",
+          "chunk_id": 46008,
+          "relevant": false
+        },
+        {
+          "doc_id": "479203",
+          "chunk_id": 58326,
+          "relevant": false
+        },
+        {
+          "doc_id": "390733",
+          "chunk_id": 47552,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 3325.33,
+      "generation_ms": 12210.4,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 1421,
+        "total_tokens": 1482,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "3793",
+      "question": "Visitor Shopping in the US: Would I get tax refund? Would I have to pay anything upon departure?",
+      "answer": "Visitors shopping in the US can get a tax refund in some states, like Louisiana and Texas, for items purchased at tax-free stores and removed from the country [1]. Upon departure, visitors are not required to pay US customs taxes, as they do not care about what is taken out of the country [2]. However, visitors might need to pay taxes in their arrival country, depending on the country's rules and customs limits [2]. It's important to note that the US does not refund sales tax upon departure, and the tax is usually included in the price of the item [3].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Visitors shopping in the US can get a tax refund in some states, like Louisiana and Texas, for items purchased at tax-free stores and removed from the country.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Upon departure, visitors are not required to pay US customs taxes, as they do not care about what is taken out of the country.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "However, visitors might need to pay taxes in their arrival country, depending on the country's rules and customs limits.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "It's important to note that the US does not refund sales tax upon departure, and the tax is usually included in the price of the item.",
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "254958",
+          "chunk_id": 31073,
+          "relevant": true
+        },
+        {
+          "doc_id": "480426",
+          "chunk_id": 58490,
+          "relevant": true
+        },
+        {
+          "doc_id": "273721",
+          "chunk_id": 33394,
+          "relevant": true
+        },
+        {
+          "doc_id": "190497",
+          "chunk_id": 23244,
+          "relevant": true
+        },
+        {
+          "doc_id": "245753",
+          "chunk_id": 29929,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 5233.96,
+      "generation_ms": 13196.3,
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 1152,
+        "total_tokens": 1273,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.75,
+      "citation_precision": 0.75,
+      "labelled_citation_precision": 1.0
+    },
+    {
+      "qid": "9817",
+      "question": "What is the compound annual growth rate of the major markets?",
+      "answer": "The compound annual growth rate of the S&P 500 over the last 20 years is in excess of 7% annually [1]. This growth rate implies significant long-term gains, such as $350,000 per year on a $5,000,000 portfolio, which can be substantial for savings [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "The compound annual growth rate of the S&P 500 over the last 20 years is in excess of 7% annually.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "This growth rate implies significant long-term gains, such as $350,000 per year on a $5,000,000 portfolio, which can be substantial for savings.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "448511",
+          "chunk_id": 54517,
+          "relevant": false
+        },
+        {
+          "doc_id": "581776",
+          "chunk_id": 70624,
+          "relevant": false
+        },
+        {
+          "doc_id": "22688",
+          "chunk_id": 2756,
+          "relevant": false
+        },
+        {
+          "doc_id": "146265",
+          "chunk_id": 18032,
+          "relevant": false
+        },
+        {
+          "doc_id": "170704",
+          "chunk_id": 20903,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 8573.87,
+      "generation_ms": 12737.8,
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 1102,
+        "total_tokens": 1178,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "6310",
+      "question": "How do I pick the right company for investing services?",
+      "answer": "To pick the right company for investing, you can start by considering a diversified approach, investing in a mix of industries to spread risk [2]. Alternatively, you might opt for an index fund, which invests in a broad range of stocks without trying to pick individual winners [3]. Another strategy is to look at the holdings of index funds and choose those that meet your qualifications, or invest in a specific industry-focused fund [2]. If you're unsure, a socially screened fund like VFTSX, which avoids certain sectors like defense contractors or big banks, might be a safer choice [2]. Ultimately, understanding the business, its market, and the broader economic context is crucial for making informed stock picks [1][5].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "To pick the right company for investing, you can start by considering a diversified approach, investing in a mix of industries to spread risk.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "Alternatively, you might opt for an index fund, which invests in a broad range of stocks without trying to pick individual winners.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "Another strategy is to look at the holdings of index funds and choose those that meet your qualifications, or invest in a specific industry-focused fund.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "If you're unsure, a socially screened fund like VFTSX, which avoids certain sectors like defense contractors or big banks, might be a safer choice.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "Ultimately, understanding the business, its market, and the broader economic context is crucial for making informed stock picks.",
+          "citations": [
+            1,
+            5
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "465819",
+          "chunk_id": 56632,
+          "relevant": false
+        },
+        {
+          "doc_id": "288409",
+          "chunk_id": 35340,
+          "relevant": false
+        },
+        {
+          "doc_id": "328477",
+          "chunk_id": 40287,
+          "relevant": false
+        },
+        {
+          "doc_id": "17823",
+          "chunk_id": 2154,
+          "relevant": false
+        },
+        {
+          "doc_id": "171135",
+          "chunk_id": 20956,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 5165.56,
+      "generation_ms": 17906.8,
+      "usage": {
+        "completion_tokens": 147,
+        "prompt_tokens": 1549,
+        "total_tokens": 1696,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.6,
+      "citation_precision": 0.5,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "6744",
+      "question": "Buying non-qualified employee stock options that are going to expire?",
+      "answer": "Non-qualified employee stock options are a form of call option, granting the holder the right to buy the company's stock at a predetermined price [4]. If these options are going to expire, the holder can exercise the option to buy the stock at the agreed-upon price, but they must pay the specified price with their own money [4]. If the stock's market value is higher than the option price, exercising the option makes sense, as it allows the holder to potentially profit from the stock's increase in value [3]. However, if the stock's value is lower than the option price, it might be more prudent to buy the stock at the current market price instead [3]. Always consult a lawyer for legal advice on handling these transactions, as the specifics can vary significantly depending on the company's policies and the terms of the options [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Non-qualified employee stock options are a form of call option, granting the holder the right to buy the company's stock at a predetermined price.",
+          "citations": [
+            4
+          ]
+        },
+        {
+          "text": "If these options are going to expire, the holder can exercise the option to buy the stock at the agreed-upon price, but they must pay the specified price with their own money.",
+          "citations": [
+            4
+          ]
+        },
+        {
+          "text": "If the stock's market value is higher than the option price, exercising the option makes sense, as it allows the holder to potentially profit from the stock's increase in value.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "However, if the stock's value is lower than the option price, it might be more prudent to buy the stock at the current market price instead.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "Always consult a lawyer for legal advice on handling these transactions, as the specifics can vary significantly depending on the company's policies and the terms of the options.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "134972",
+          "chunk_id": 16675,
+          "relevant": false
+        },
+        {
+          "doc_id": "220147",
+          "chunk_id": 26846,
+          "relevant": true
+        },
+        {
+          "doc_id": "136047",
+          "chunk_id": 16821,
+          "relevant": false
+        },
+        {
+          "doc_id": "143655",
+          "chunk_id": 17704,
+          "relevant": false
+        },
+        {
+          "doc_id": "481070",
+          "chunk_id": 58584,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2576.49,
+      "generation_ms": 16447.4,
+      "usage": {
+        "completion_tokens": 173,
+        "prompt_tokens": 1366,
+        "total_tokens": 1539,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "10700",
+      "question": "why is the money withdrawn from traditional IRA taxed at the ordinary income tax rate?",
+      "answer": "In a traditional IRA, the money is not taxed when it is deposited or when dividends are reinvested. However, when you make a qualified withdrawal after age 59.5 or by meeting one of the other exceptions, the IRS taxes the withdrawn amount as ordinary income [1][2].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "In a traditional IRA, the money is not taxed when it is deposited or when dividends are reinvested.",
+          "citations": []
+        },
+        {
+          "text": "However, when you make a qualified withdrawal after age 59.5 or by meeting one of the other exceptions, the IRS taxes the withdrawn amount as ordinary income.",
+          "citations": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "114912",
+          "chunk_id": 14128,
+          "relevant": true
+        },
+        {
+          "doc_id": "461084",
+          "chunk_id": 56069,
+          "relevant": false
+        },
+        {
+          "doc_id": "583230",
+          "chunk_id": 70806,
+          "relevant": false
+        },
+        {
+          "doc_id": "109305",
+          "chunk_id": 13445,
+          "relevant": false
+        },
+        {
+          "doc_id": "575833",
+          "chunk_id": 69882,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2332.96,
+      "generation_ms": 8220.0,
+      "usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 1126,
+        "total_tokens": 1187,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.5
+    },
+    {
+      "qid": "7208",
+      "question": "Could an ex-employee of a company find themself stranded with shares they cannot sell (and a tax bill)?",
+      "answer": "If the company is non-public, the ex-employee may not be able to transfer the shares, and the company might have a condition that they must buy back the shares or let them expire [1]. This could lead to a situation where the ex-employee has shares they cannot sell, and they might face a tax bill if the shares decline in value [3]. The mechanics of exercising the option and selling the shares can typically be done without cash, but there are risks if the shares decline in value and taxes are not covered [3]. It's crucial to have a lawyer involved to navigate these complex situations [1][2].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "If the company is non-public, the ex-employee may not be able to transfer the shares, and the company might have a condition that they must buy back the shares or let them expire.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "This could lead to a situation where the ex-employee has shares they cannot sell, and they might face a tax bill if the shares decline in value.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "The mechanics of exercising the option and selling the shares can typically be done without cash, but there are risks if the shares decline in value and taxes are not covered.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "It's crucial to have a lawyer involved to navigate these complex situations.",
+          "citations": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "134972",
+          "chunk_id": 16675,
+          "relevant": false
+        },
+        {
+          "doc_id": "551315",
+          "chunk_id": 67022,
+          "relevant": false
+        },
+        {
+          "doc_id": "178497",
+          "chunk_id": 21856,
+          "relevant": false
+        },
+        {
+          "doc_id": "130303",
+          "chunk_id": 16110,
+          "relevant": false
+        },
+        {
+          "doc_id": "277645",
+          "chunk_id": 33943,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2708.68,
+      "generation_ms": 10944.3,
+      "usage": {
+        "completion_tokens": 128,
+        "prompt_tokens": 1113,
+        "total_tokens": 1241,
+        "prompt_tokens_details": {
+          "cached_tokens": 458
+        }
+      },
+      "citation_recall": 0.75,
+      "citation_precision": 0.8,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "1043",
+      "question": "What should I consider when I try to invest my money today for a larger immediate income stream that will secure my retirement?",
+      "answer": "When considering investments for immediate income streams to secure your retirement, you should first assess your financial situation and prioritize contributions to your retirement accounts, such as your employer's match and your own IRA or Roth IRA, as these offer tax benefits [1][5]. Additionally, setting up an automatic transfer from your bank account to your retirement account can help ensure consistent contributions [1]. It's also important to build an emergency fund, which you should treat like a bill and contribute to monthly or paycheck-wise, until you have nine times your monthly income saved [2]. Lastly, diversifying your investments and considering low-cost options can help secure your retirement, as recommended by various sources [3][4].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "When considering investments for immediate income streams to secure your retirement, you should first assess your financial situation and prioritize contributions to your retirement accounts, such as your employer's match and your own IRA or Roth IRA, as these offer tax benefits.",
+          "citations": [
+            1,
+            5
+          ]
+        },
+        {
+          "text": "Additionally, setting up an automatic transfer from your bank account to your retirement account can help ensure consistent contributions.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "It's also important to build an emergency fund, which you should treat like a bill and contribute to monthly or paycheck-wise, until you have nine times your monthly income saved.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "Lastly, diversifying your investments and considering low-cost options can help secure your retirement, as recommended by various sources.",
+          "citations": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "327060",
+          "chunk_id": 40100,
+          "relevant": false
+        },
+        {
+          "doc_id": "326560",
+          "chunk_id": 40050,
+          "relevant": false
+        },
+        {
+          "doc_id": "61924",
+          "chunk_id": 7553,
+          "relevant": false
+        },
+        {
+          "doc_id": "119165",
+          "chunk_id": 14688,
+          "relevant": false
+        },
+        {
+          "doc_id": "122560",
+          "chunk_id": 15146,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2122.26,
+      "generation_ms": 14264.9,
+      "usage": {
+        "completion_tokens": 139,
+        "prompt_tokens": 1374,
+        "total_tokens": 1513,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.25,
+      "citation_precision": 0.16666666666666666,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "3706",
+      "question": "Isn't an Initial Coin Offering (ICO) a surefire way to make tons of money?",
+      "answer": "No, an Initial Coin Offering (ICO) is not a surefire way to make money. While some ICOs have done well, many are scams or projects with no practical use. It's important to research thoroughly, looking at factors like the team's track record, the clarity of the whitepaper, and the ICO format [1][3].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "No, an Initial Coin Offering (ICO) is not a surefire way to make money.",
+          "citations": []
+        },
+        {
+          "text": "While some ICOs have done well, many are scams or projects with no practical use.",
+          "citations": []
+        },
+        {
+          "text": "It's important to research thoroughly, looking at factors like the team's track record, the clarity of the whitepaper, and the ICO format.",
+          "citations": [
+            1,
+            3
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "408334",
+          "chunk_id": 49710,
+          "relevant": true
+        },
+        {
+          "doc_id": "501730",
+          "chunk_id": 61167,
+          "relevant": false
+        },
+        {
+          "doc_id": "118293",
+          "chunk_id": 14575,
+          "relevant": true
+        },
+        {
+          "doc_id": "91039",
+          "chunk_id": 11184,
+          "relevant": false
+        },
+        {
+          "doc_id": "91039",
+          "chunk_id": 11185,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 3414.8,
+      "generation_ms": 11594.2,
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 1534,
+        "total_tokens": 1605,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 1.0
+    },
+    {
+      "qid": "6067",
+      "question": "I need a car for 2 years. Buy or lease (or something else)?",
+      "answer": "For a car you need for 2 years, leasing is often recommended if you prefer to get a new car every 2-3 years and leasing can be a more cost-effective option [2]. Buying a car and driving it for 2 years is also a good choice if you don't mind the monthly payment and can afford to buy a new car every 2 years [1]. Buying a used car that is barely used can be a good alternative if you want to save money and drive a newer car [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "For a car you need for 2 years, leasing is often recommended if you prefer to get a new car every 2-3 years and leasing can be a more cost-effective option.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "Buying a car and driving it for 2 years is also a good choice if you don't mind the monthly payment and can afford to buy a new car every 2 years.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Buying a used car that is barely used can be a good alternative if you want to save money and drive a newer car.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "34626",
+          "chunk_id": 4170,
+          "relevant": false
+        },
+        {
+          "doc_id": "134632",
+          "chunk_id": 16637,
+          "relevant": false
+        },
+        {
+          "doc_id": "63042",
+          "chunk_id": 7704,
+          "relevant": false
+        },
+        {
+          "doc_id": "519950",
+          "chunk_id": 63340,
+          "relevant": false
+        },
+        {
+          "doc_id": "265904",
+          "chunk_id": 32455,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2106.86,
+      "generation_ms": 10706.1,
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 1155,
+        "total_tokens": 1261,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.3333333333333333,
+      "citation_precision": 0.3333333333333333,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "530",
+      "question": "why is buying trading-stock from cash not regarded as an expense?",
+      "answer": "Buying stocks with cash is not considered an expense because when you purchase stocks, you are exchanging items of equal market value at the time of the trade. Both parties are getting a fair exchange when the transaction happens [1]. If a house's value plummets and you lose money, it is not the seller's fault for the price being fair at the time of the exchange [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Buying stocks with cash is not considered an expense because when you purchase stocks, you are exchanging items of equal market value at the time of the trade.",
+          "citations": []
+        },
+        {
+          "text": "Both parties are getting a fair exchange when the transaction happens.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "If a house's value plummets and you lose money, it is not the seller's fault for the price being fair at the time of the exchange.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "67006",
+          "chunk_id": 8220,
+          "relevant": false
+        },
+        {
+          "doc_id": "269782",
+          "chunk_id": 32908,
+          "relevant": false
+        },
+        {
+          "doc_id": "148435",
+          "chunk_id": 18305,
+          "relevant": false
+        },
+        {
+          "doc_id": "342379",
+          "chunk_id": 41832,
+          "relevant": false
+        },
+        {
+          "doc_id": "441999",
+          "chunk_id": 53704,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 3292.63,
+      "generation_ms": 8869.3,
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 1051,
+        "total_tokens": 1130,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "1548",
+      "question": "How profitable is selling your customer base?",
+      "answer": "Selling your customer base can be profitable, but it depends on the specifics of the business and the terms of the deal. If you're selling 30% of your business for $80K, it suggests significant revenue is at stake, and the salesperson's compensation is substantial [3]. However, the complexity of profit sharing and the potential for manipulation in accounting practices could complicate matters [4]. It's important to consider the competitive landscape and the potential for failure in a business-to-business setting [5].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Selling your customer base can be profitable, but it depends on the specifics of the business and the terms of the deal.",
+          "citations": []
+        },
+        {
+          "text": "If you're selling 30% of your business for $80K, it suggests significant revenue is at stake, and the salesperson's compensation is substantial.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "However, the complexity of profit sharing and the potential for manipulation in accounting practices could complicate matters.",
+          "citations": [
+            4
+          ]
+        },
+        {
+          "text": "It's important to consider the competitive landscape and the potential for failure in a business-to-business setting.",
+          "citations": [
+            5
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "154678",
+          "chunk_id": 19056,
+          "relevant": false
+        },
+        {
+          "doc_id": "45711",
+          "chunk_id": 5600,
+          "relevant": false
+        },
+        {
+          "doc_id": "326843",
+          "chunk_id": 40076,
+          "relevant": false
+        },
+        {
+          "doc_id": "69353",
+          "chunk_id": 8519,
+          "relevant": false
+        },
+        {
+          "doc_id": "490630",
+          "chunk_id": 59811,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2268.91,
+      "generation_ms": 10779.6,
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 1202,
+        "total_tokens": 1308,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "5657",
+      "question": "How can I determine how much my car insurance will cost me?",
+      "answer": "You can determine how much your car insurance will cost by contacting insurance companies to get quotes based on the year/make/model of your car and your personal details like where you live, age, sex, and occupation [1]. Online sites also offer quotes, but speaking with a rep can provide more detailed information and answer your specific questions [1]. Living with your parents might offer a cheaper rate due to multi-vehicle discounts or combined property/vehicle insurance [1]. The type of premium you choose, such as 3rd party liability insurance, can also affect your cost [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "You can determine how much your car insurance will cost by contacting insurance companies to get quotes based on the year/make/model of your car and your personal details like where you live, age, sex, and occupation.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Online sites also offer quotes, but speaking with a rep can provide more detailed information and answer your specific questions.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "Living with your parents might offer a cheaper rate due to multi-vehicle discounts or combined property/vehicle insurance.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "The type of premium you choose, such as 3rd party liability insurance, can also affect your cost.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "357790",
+          "chunk_id": 43659,
+          "relevant": true
+        },
+        {
+          "doc_id": "487196",
+          "chunk_id": 59378,
+          "relevant": false
+        },
+        {
+          "doc_id": "147837",
+          "chunk_id": 18238,
+          "relevant": false
+        },
+        {
+          "doc_id": "147837",
+          "chunk_id": 18239,
+          "relevant": false
+        },
+        {
+          "doc_id": "86383",
+          "chunk_id": 10611,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2012.76,
+      "generation_ms": 15362.1,
+      "usage": {
+        "completion_tokens": 118,
+        "prompt_tokens": 1413,
+        "total_tokens": 1531,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.75,
+      "citation_precision": 0.75,
+      "labelled_citation_precision": 1.0
+    },
+    {
+      "qid": "5871",
+      "question": "What does APR mean I'm paying?",
+      "answer": "APR, or annual percentage rate, represents the yearly cost of borrowing money, expressed as a percentage of the loan amount. For instance, on a $100,000 mortgage, a 6% APR would result in nearly $6,000 in interest paid in the first year [1]. It's crucial to understand that APR includes interest and fees, and it can significantly impact the total cost of borrowing. In the scenario described, a 30% APR on $23,000 in debt would lead to $6,900 in interest for the year, with approximately $575 of each monthly payment going to interest [2].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "APR, or annual percentage rate, represents the yearly cost of borrowing money, expressed as a percentage of the loan amount.",
+          "citations": []
+        },
+        {
+          "text": "For instance, on a $100,000 mortgage, a 6% APR would result in nearly $6,000 in interest paid in the first year.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "It's crucial to understand that APR includes interest and fees, and it can significantly impact the total cost of borrowing.",
+          "citations": []
+        },
+        {
+          "text": "In the scenario described, a 30% APR on $23,000 in debt would lead to $6,900 in interest for the year, with approximately $575 of each monthly payment going to interest.",
+          "citations": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "59540",
+          "chunk_id": 7206,
+          "relevant": false
+        },
+        {
+          "doc_id": "48454",
+          "chunk_id": 5914,
+          "relevant": false
+        },
+        {
+          "doc_id": "551424",
+          "chunk_id": 67043,
+          "relevant": true
+        },
+        {
+          "doc_id": "263647",
+          "chunk_id": 32159,
+          "relevant": false
+        },
+        {
+          "doc_id": "435838",
+          "chunk_id": 52956,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2801.58,
+      "generation_ms": 13180.6,
+      "usage": {
+        "completion_tokens": 141,
+        "prompt_tokens": 1104,
+        "total_tokens": 1245,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.5,
+      "citation_precision": 1.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "9408",
+      "question": "Is there any special meaning when the market price for a stock exactly equals ask or bid?",
+      "answer": "When the market price for a stock exactly matches the ask price, it means buyers are willing to pay the highest price, and when it matches the bid price, it means sellers are willing to sell at the lowest price. In both cases, a transaction can occur, but it requires that the bid and ask meet, meaning the buyer's willingness to pay equals the seller's willingness to accept [4][5].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "When the market price for a stock exactly matches the ask price, it means buyers are willing to pay the highest price, and when it matches the bid price, it means sellers are willing to sell at the lowest price.",
+          "citations": []
+        },
+        {
+          "text": "In both cases, a transaction can occur, but it requires that the bid and ask meet, meaning the buyer's willingness to pay equals the seller's willingness to accept.",
+          "citations": [
+            4,
+            5
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "472537",
+          "chunk_id": 57447,
+          "relevant": false
+        },
+        {
+          "doc_id": "472537",
+          "chunk_id": 57448,
+          "relevant": false
+        },
+        {
+          "doc_id": "183419",
+          "chunk_id": 22427,
+          "relevant": false
+        },
+        {
+          "doc_id": "503075",
+          "chunk_id": 61350,
+          "relevant": false
+        },
+        {
+          "doc_id": "284235",
+          "chunk_id": 34788,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2265.92,
+      "generation_ms": 10052.0,
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 1196,
+        "total_tokens": 1279,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "7916",
+      "question": "What do the suffixes on stock symbols indicate",
+      "answer": "The suffix on stock symbols indicates the stock exchange the stock is traded on. For example, BHP Billiton Ltd can be listed on multiple exchanges, and thus is given a different suffix for each exchange [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "The suffix on stock symbols indicates the stock exchange the stock is traded on.",
+          "citations": []
+        },
+        {
+          "text": "For example, BHP Billiton Ltd can be listed on multiple exchanges, and thus is given a different suffix for each exchange.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "246062",
+          "chunk_id": 29971,
+          "relevant": true
+        },
+        {
+          "doc_id": "475984",
+          "chunk_id": 57910,
+          "relevant": false
+        },
+        {
+          "doc_id": "165973",
+          "chunk_id": 20343,
+          "relevant": false
+        },
+        {
+          "doc_id": "543770",
+          "chunk_id": 66112,
+          "relevant": false
+        },
+        {
+          "doc_id": "512062",
+          "chunk_id": 62430,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2491.17,
+      "generation_ms": 6730.7,
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 973,
+        "total_tokens": 1017,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.5,
+      "citation_precision": 1.0,
+      "labelled_citation_precision": 1.0
+    },
+    {
+      "qid": "3944",
+      "question": "Is 0% credit card utilization worse than 1-20% credit card utilization for any reason other than pure statistics?",
+      "answer": "The utilization rate of 0% is not necessarily worse than 1-20% for any reason other than pure statistics, as it can be a signal of financial difficulties for some credit scoring models [1]. However, the ideal utilization rate is around 0%, which is in the ballpark of 5% mentioned, and there is no direct benefit to your credit of spending a penny on your credit cards [5]. Banks offer the best rates to people that pay off their balances each month or don't use their cards in the first place, indicating that 0% utilization might be penalized significantly by credit scoring models [1].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "The utilization rate of 0% is not necessarily worse than 1-20% for any reason other than pure statistics, as it can be a signal of financial difficulties for some credit scoring models.",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "text": "However, the ideal utilization rate is around 0%, which is in the ballpark of 5% mentioned, and there is no direct benefit to your credit of spending a penny on your credit cards.",
+          "citations": [
+            5
+          ]
+        },
+        {
+          "text": "Banks offer the best rates to people that pay off their balances each month or don't use their cards in the first place, indicating that 0% utilization might be penalized significantly by credit scoring models.",
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "477656",
+          "chunk_id": 58125,
+          "relevant": false
+        },
+        {
+          "doc_id": "511178",
+          "chunk_id": 62313,
+          "relevant": false
+        },
+        {
+          "doc_id": "114829",
+          "chunk_id": 14112,
+          "relevant": false
+        },
+        {
+          "doc_id": "406965",
+          "chunk_id": 49543,
+          "relevant": false
+        },
+        {
+          "doc_id": "252762",
+          "chunk_id": 30782,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2242.16,
+      "generation_ms": 12755.7,
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 1292,
+        "total_tokens": 1421,
+        "prompt_tokens_details": {
+          "cached_tokens": 318
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    },
+    {
+      "qid": "2614",
+      "question": "Stopping Payment on a Check--How Long Does it Take?",
+      "answer": "Stopping payment on a check can take different times depending on the method of payment. For checks, the process can take 3-5 days for a Wells Fargo Bill Pay check, as the bank may need to reverse the transaction if the check is dishonored [3]. For debit card transactions, it can take up to the bank's discretion, as the transaction is processed by the debit card company and your bank [2]. The time frame for stopping an old check can vary, with most banks asking for a stop payment on the old check, which can fall off after a few days without a check number [4].",
+      "abstained": false,
+      "statements": [
+        {
+          "text": "Stopping payment on a check can take different times depending on the method of payment.",
+          "citations": []
+        },
+        {
+          "text": "For checks, the process can take 3-5 days for a Wells Fargo Bill Pay check, as the bank may need to reverse the transaction if the check is dishonored.",
+          "citations": [
+            3
+          ]
+        },
+        {
+          "text": "For debit card transactions, it can take up to the bank's discretion, as the transaction is processed by the debit card company and your bank.",
+          "citations": [
+            2
+          ]
+        },
+        {
+          "text": "The time frame for stopping an old check can vary, with most banks asking for a stop payment on the old check, which can fall off after a few days without a check number.",
+          "citations": [
+            4
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "doc_id": "250285",
+          "chunk_id": 30477,
+          "relevant": false
+        },
+        {
+          "doc_id": "207992",
+          "chunk_id": 25336,
+          "relevant": false
+        },
+        {
+          "doc_id": "78575",
+          "chunk_id": 9660,
+          "relevant": false
+        },
+        {
+          "doc_id": "163904",
+          "chunk_id": 20157,
+          "relevant": false
+        },
+        {
+          "doc_id": "207992",
+          "chunk_id": 25335,
+          "relevant": false
+        }
+      ],
+      "retrieval_ms": 2024.34,
+      "generation_ms": 12982.6,
+      "usage": {
+        "completion_tokens": 126,
+        "prompt_tokens": 1246,
+        "total_tokens": 1372,
+        "prompt_tokens_details": {
+          "cached_tokens": 319
+        }
+      },
+      "citation_recall": 0.0,
+      "citation_precision": 0.0,
+      "labelled_citation_precision": 0.0
+    }
+  ]
+}

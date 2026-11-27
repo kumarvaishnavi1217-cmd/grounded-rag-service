@@ -28,11 +28,10 @@ class Settings(BaseSettings):
     first_stage_k: int = 100
     rrf_k: int = 60
     rerank_depth: int = 30
-    # Fusion / reranking weights. Defaults are the untuned baseline; tuned values come from the FiQA dev
-    # split (groundrag tune-dev) and are applied via env vars / .env, never chosen on the test split.
-    bm25_weight: float = 1.0
+    # Fusion / reranking weights, selected on the FiQA dev split (groundrag tune-dev), never on test.
+    bm25_weight: float = 0.1     # dev-tuned (results/tuning.json)
     dense_weight: float = 1.0
-    rerank_weight: float = 1.0  # 1 = reranker score only, 0 = first-stage order only
+    rerank_weight: float = 0.5   # dev-tuned; 1 = reranker score only, 0 = first-stage order only
     hnsw_ef_search: int = 200
     context_k: int = 5
 

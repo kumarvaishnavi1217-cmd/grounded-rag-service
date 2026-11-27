@@ -13,21 +13,46 @@ from .config import Settings
 ABSTAIN = "I cannot answer this from the provided sources."
 
 SYSTEM_PROMPT = (
-    "You answer questions using only the numbered sources provided. "
-    "Write 2-4 short sentences. End every sentence with the number of the source that supports it "
-    "in square brackets, for example [1] or [2][3]. Only cite a source if it states the information. "
-    "Do not use outside knowledge. If the sources do not contain the answer, reply exactly: " + ABSTAIN
+    "You answer questions using only the numbered sources provided.\n"
+    "Rules:\n"
+    "- Write 2 to 4 sentences of plain prose.\n"
+    "- Put the citation at the END of each sentence, before the full stop, e.g. "
+    "\"Index funds usually charge lower fees than actively managed funds [2].\" "
+    "Use [1][3] when a sentence needs two sources.\n"
+    "- Every sentence must restate something a source says, staying close to the source's wording. "
+    "Do not add examples, names, numbers or conclusions that are not written in the cited source.\n"
+    "- Only cite a source that actually states the information. Do not use outside knowledge.\n"
+    "- If the sources do not contain the answer, reply exactly: " + ABSTAIN
 )
 
 _CITE = re.compile(r"\[(\d+)\]")
-_SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])|\n+")
+_SENT = re.compile(r"(?<=[.!?])\s+(?=[\[A-Z0-9\"'(])|\n+")
+
+
+# One worked example (not from the evaluation data) showing the citation format.
+_EXAMPLE_SOURCES = [
+    "Most index funds charge expense ratios below 0.2%, while actively managed funds often charge 0.5% to 1%.",
+    "Your employer may match 401(k) contributions up to a percentage of your salary.",
+    "Over decades, a difference of half a percent in annual fees compounds into a large gap in final savings.",
+]
+_EXAMPLE_QUESTION = "Why do people recommend index funds over actively managed funds?"
+_EXAMPLE_ANSWER = (
+    "Index funds usually charge much lower fees, often below 0.2% a year compared with 0.5% to 1% for active funds [1]. "
+    "Because fees compound, even a half-percent difference grows into a large gap in savings over decades [3]."
+)
+
+
+def _user_turn(question: str, passages: Sequence[str]) -> str:
+    sources = "\n\n".join(f"[{i}] {p}" for i, p in enumerate(passages, 1))
+    return f"Sources:\n{sources}\n\nQuestion: {question}\nAnswer:"
 
 
 def build_prompt(question: str, passages: Sequence[str]) -> list[dict]:
-    sources = "\n\n".join(f"[{i}] {p}" for i, p in enumerate(passages, 1))
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Sources:\n{sources}\n\nQuestion: {question}\nAnswer:"},
+        {"role": "user", "content": _user_turn(_EXAMPLE_QUESTION, _EXAMPLE_SOURCES)},
+        {"role": "assistant", "content": _EXAMPLE_ANSWER},
+        {"role": "user", "content": _user_turn(question, passages)},
     ]
 
 
@@ -40,8 +65,9 @@ class Statement:
 def parse_citations(answer: str, n_sources: int) -> list[Statement]:
     """Split an answer into sentences and attach the [n] citations found in each.
 
-    Markers that point outside 1..n_sources are dropped (they cannot be grounded).
-    A citation block that starts a line is attached to the previous sentence.
+    Markers that point outside 1..n_sources are dropped (they cannot be grounded). Markers inside a
+    sentence (leading or trailing) belong to it; a segment that is only markers belongs to the sentence
+    before it.
     """
     statements: list[Statement] = []
     for raw in _SENT.split(answer.strip()):

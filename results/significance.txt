@@ -1,0 +1,10 @@
+service default vs Dense (bge-small)              ndcg@10   delta +0.0090  95% CI [-0.0020, +0.0203]  bootstrap p=0.106
+service default vs Dense (bge-small)              recall@10 delta +0.0188  95% CI [+0.0053, +0.0327]  bootstrap p=0.007
+service default vs BM25                           ndcg@10   delta +0.1710  95% CI [+0.1502, +0.1921]  bootstrap p=0.000
+service default vs BM25                           recall@10 delta +0.1802  95% CI [+0.1534, +0.2074]  bootstrap p=0.000
+service default vs Hybrid RRF, equal weights      ndcg@10   delta +0.0475  95% CI [+0.0338, +0.0613]  bootstrap p=0.000
+service default vs Hybrid RRF, equal weights      recall@10 delta +0.0356  95% CI [+0.0157, +0.0555]  bootstrap p=0.000
+service default vs Hybrid RRF + cross-encoder     ndcg@10   delta +0.0349  95% CI [+0.0216, +0.0477]  bootstrap p=0.000
+service default vs Hybrid RRF + cross-encoder     recall@10 delta +0.0286  95% CI [+0.0102, +0.0464]  bootstrap p=0.003
+service default vs Hybrid RRF, dev-tuned weight   ndcg@10   delta +0.0060  95% CI [-0.0028, +0.0151]  bootstrap p=0.173
+service default vs Hybrid RRF, dev-tuned weight   recall@10 delta +0.0099  95% CI [-0.0018, +0.0217]  bootstrap p=0.097
